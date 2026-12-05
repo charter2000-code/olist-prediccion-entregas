@@ -1,0 +1,141 @@
+{
+  "models": {
+    "logistic": {
+      "name": "Regresión logística",
+      "task": "late",
+      "validation": {
+        "accuracy": 0.8781065088757396,
+        "precision": 0.13313825896122897,
+        "recall": 0.33579335793357934,
+        "f1": 0.19067574646411733,
+        "roc_auc": 0.7418174731899796,
+        "average_precision": 0.10359701232569533
+      },
+      "threshold": 0.6500000000000002,
+      "test": {
+        "accuracy": 0.7734898170521229,
+        "precision": 0.0647693817468106,
+        "recall": 0.3193548387096774,
+        "f1": 0.10769649170519445,
+        "roc_auc": 0.6644138175726766,
+        "average_precision": 0.08342230626477436
+      }
+    },
+    "rf_classifier": {
+      "name": "Random Forest clasificador",
+      "task": "late",
+      "validation": {
+        "accuracy": 0.8414990138067061,
+        "precision": 0.10372771474878444,
+        "recall": 0.35424354243542433,
+        "f1": 0.16046803175929794,
+        "roc_auc": 0.6619106714845275,
+        "average_precision": 0.10276887806719094
+      },
+      "threshold": 0.3750000000000001,
+      "test": {
+        "accuracy": 0.7757680358992061,
+        "precision": 0.059356136820925554,
+        "recall": 0.2854838709677419,
+        "f1": 0.0982787340366463,
+        "roc_auc": 0.6198248665123367,
+        "average_precision": 0.05877473178303191
+      }
+    },
+    "ridge": {
+      "name": "Ridge",
+      "task": "delivery_days",
+      "validation": {
+        "mae": 5.209204883107073,
+        "rmse": 6.571190756350565,
+        "r2": 0.11509748426698618
+      },
+      "test": {
+        "mae": 4.7625391047069146,
+        "rmse": 6.151338253721933,
+        "r2": -0.2687912840835962
+      }
+    },
+    "rf_regressor": {
+      "name": "Random Forest regresor",
+      "task": "delivery_days",
+      "validation": {
+        "mae": 4.635240251514819,
+        "rmse": 6.19638145625575,
+        "r2": 0.21316517796445444
+      },
+      "test": {
+        "mae": 3.7176986586494953,
+        "rmse": 5.183885804884339,
+        "r2": 0.0989231739209332
+      }
+    }
+  },
+  "selected": {
+    "classifier": "logistic",
+    "regressor": "rf_regressor"
+  },
+  "baselines": {
+    "classification": {
+      "accuracy": 0.9571971004487401,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.042802899551259925
+    },
+    "regression": {
+      "mae": 4.825818038136514,
+      "rmse": 6.079616969839767,
+      "r2": -0.23937692429773527
+    },
+    "median_days": 11.039212962962964
+  },
+  "split": {
+    "validation_start": "2018-04-15",
+    "test_start": "2018-06-21",
+    "train": {
+      "rows": 64401,
+      "late_rate": 0.06798031086473813,
+      "start": "2016-09-15",
+      "end": "2018-04-13"
+    },
+    "validation": {
+      "rows": 12675,
+      "late_rate": 0.04276134122287968,
+      "start": "2018-04-15",
+      "end": "2018-06-19"
+    },
+    "final_train": {
+      "rows": 80043,
+      "late_rate": 0.07264845145734168,
+      "start": "2016-09-15",
+      "end": "2018-06-19"
+    },
+    "test": {
+      "rows": 14485,
+      "late_rate": 0.042802899551259925,
+      "start": "2018-06-21",
+      "end": "2018-08-29"
+    },
+    "excluded_unresolved_before_test": 1942
+  },
+  "numeric_features": [
+    "price",
+    "freight",
+    "items",
+    "sellers",
+    "weight_kg",
+    "volume_l",
+    "promised_days",
+    "month",
+    "weekday"
+  ],
+  "categorical_features": [
+    "customer_state",
+    "seller_state",
+    "category"
+  ],
+  "random_state": 42,
+  "selection": "F1 de atrasos y MAE en validación; umbral ajustado solo en validación."
+}
